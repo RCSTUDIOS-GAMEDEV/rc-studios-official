@@ -25,7 +25,7 @@ h3{font-size:1.35rem}
 .hero-art.has-image{animation:drift 18s ease-in-out infinite alternate}
 .hero-art::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 20%,var(--bg))}
 .hero-copy{position:relative;width:100%;max-width:44rem;animation:rise .8s ease both}
-h1{font-size:clamp(4.5rem,19vw,11rem);letter-spacing:-.01em}
+h1{font-size:clamp(3.5rem,19vw,11rem);letter-spacing:-.01em}
 .tagline{font-weight:600;letter-spacing:.2em;margin-bottom:.8rem}
 .actions{display:flex;flex-wrap:wrap;gap:.8rem;margin:1.5rem 0 2rem}
 .tach{height:14px;transform:skewX(-25deg);background:linear-gradient(90deg,#555b66 75%,var(--red) 75%);-webkit-mask:repeating-linear-gradient(90deg,#000 0 8px,transparent 8px 12px);mask:repeating-linear-gradient(90deg,#000 0 8px,transparent 8px 12px);animation:rev 1.4s ease-out both}
@@ -81,3 +81,14 @@ dialog img{width:100%;max-height:75vh;object-fit:contain;margin-top:1rem}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js .reveal{opacity:1;transform:none}
 }
+[hidden]{display:none!important}
+.shot{position:relative}
+.shot img{position:absolute;inset:0}
+.shot.loading::after{content:"Loading…"}
+.shot.failed{cursor:default}
+.bar{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:flex-end}
+#top{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:4;background:var(--red);padding:.7rem 1rem}
+footer{padding-bottom:6rem}
+.page{max-width:46rem;margin:auto;padding:7rem 5vw 3rem}
+.page h1{font-size:clamp(2.8rem,10vw,4.5rem)}
+.page h2{font-size:1.8rem;margin:2rem 0 .5rem}
