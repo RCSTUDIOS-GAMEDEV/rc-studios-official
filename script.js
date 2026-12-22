@@ -1,97 +1,75 @@
 
 /* =====================================================
    RC STUDIOS | REDLINE1 OFFICIAL WEBSITE
-   CONFIGURATION
+   FULL FIXED SCRIPT
 ===================================================== */
 
-// Actual GitHub Release APK URL
+const SITE_BASE =
+  "https://rcstudios-gamedev.github.io/rc-studios-official/";
+
 const APK_DOWNLOAD_URL =
   "https://github.com/RCSTUDIOS-GAMEDEV/rc-studios-official/releases/download/v1.0.0/REDLINE1_v1.0.0.apk";
 
 const SITE = {
   heroImage: "REDLINE1_Hero.png",
-
-  // App icon in the repository root
   iconImage: "Redline1_appicon.png",
 
-  // Screenshot filenames must match the uploaded files exactly.
   screenshots: [
-  { src: "REDLINE1_Screenshot_01.jpg", alt: "REDLINE1 gameplay screenshot 1" },
-  { src: "REDLINE1_Screenshot_02.jpg", alt: "REDLINE1 gameplay screenshot 2" },
-  { src: "REDLINE1_Screenshot_03.jpg", alt: "REDLINE1 gameplay screenshot 3" },
-  { src: "REDLINE1_Screenshot_04.jpg", alt: "REDLINE1 gameplay screenshot 4" },
-  { src: "REDLINE1_Screenshot_05.jpg", alt: "REDLINE1 gameplay screenshot 5" },
-  { src: "REDLINE1_Screenshot_06.jpg", alt: "REDLINE1 gameplay screenshot 6" },
-  { src: "REDLINE1_Screenshot_07.jpg", alt: "REDLINE1 gameplay screenshot 7" }
-],
-   
+    { src: "REDLINE1_Screenshot_01.jpg", alt: "REDLINE1 Gameplay 1" },
+    { src: "REDLINE1_Screenshot_02.jpg", alt: "REDLINE1 Gameplay 2" },
+    { src: "REDLINE1_Screenshot_03.jpg", alt: "REDLINE1 Gameplay 3" },
+    { src: "REDLINE1_Screenshot_04.jpg", alt: "REDLINE1 Gameplay 4" },
+    { src: "REDLINE1_Screenshot_05.jpg", alt: "REDLINE1 Gameplay 5" },
+    { src: "REDLINE1_Screenshot_06.jpg", alt: "REDLINE1 Gameplay 6" },
+    { src: "REDLINE1_Screenshot_07.jpg", alt: "REDLINE1 Gameplay 7" }
+  ],
 
   supportEmail: "rcstudiosupport@gmail.com"
 };
 
-// Newest release first
 const RELEASES = [
   {
     version: "1.0.0",
     date: "December 22, 2026",
     size: "TBA",
-    description:
-      "The first official release of REDLINE1 by RC STUDIOS.",
-
+    description: "The first official release of REDLINE1 by RC STUDIOS.",
     changes: [
       "Initial official release",
       "Mobile racing experience",
       "PLAY • RACE • EXPLORE"
     ],
-
-    url: ""
+    url: APK_DOWNLOAD_URL
   }
 ];
 
 /* =====================================================
-   CORE HELPERS
+   HELPERS
 ===================================================== */
 
 document.documentElement.classList.add("js");
 
 const $ = selector => document.querySelector(selector);
 
-const el = (tag, text = "", className = "") => {
-  const node = document.createElement(tag);
+const assetURL = filename =>
+  new URL(filename, SITE_BASE).href;
 
-  if (text) node.textContent = text;
-  if (className) node.className = className;
+const createElement = (tag, text = "", className = "") => {
+  const element = document.createElement(tag);
 
-  return node;
+  if (text) element.textContent = text;
+  if (className) element.className = className;
+
+  return element;
 };
 
-const safeURL = value => {
-  if (!value) return "";
-
-  try {
-    const url = new URL(value, document.baseURI);
-
-    if (
-      url.protocol === "https:" ||
-      url.protocol === "http:"
-    ) {
-      return url.href;
-    }
-  } catch (_) {}
-
-  return "";
-};
-
-const reducedMotion = window.matchMedia(
+const prefersReducedMotion = window.matchMedia(
   "(prefers-reduced-motion: reduce)"
 );
 
-const scrollToElement = target => {
-  if (!target) return;
-
-  target.scrollIntoView({
-    behavior: reducedMotion.matches ? "auto" : "smooth",
-    block: "start"
+const scrollToTop = () => {
+  window.scrollTo({
+    top: 0,
+    behavior: prefersReducedMotion.matches ? "auto" : "smooth"
   });
 };
 
@@ -103,42 +81,32 @@ const nav = $(".nav");
 const menu = $(".menu");
 const links = $("#links");
 
-const setMenu = open => {
-  if (!nav || !menu) return;
+function closeMenu() {
+  nav?.classList.remove("open");
+  menu?.setAttribute("aria-expanded", "false");
 
-  nav.classList.toggle("open", open);
-  menu.setAttribute("aria-expanded", String(open));
-  menu.textContent = open ? "Close" : "Menu";
-};
+  if (menu) menu.textContent = "Menu";
+}
 
-if (nav && menu) {
+if (menu && nav) {
   menu.addEventListener("click", () => {
-    setMenu(!nav.classList.contains("open"));
+    const isOpen = nav.classList.toggle("open");
+
+    menu.setAttribute("aria-expanded", String(isOpen));
+    menu.textContent = isOpen ? "Close" : "Menu";
   });
 
   links?.addEventListener("click", event => {
-    if (event.target.closest("a")) {
-      setMenu(false);
-    }
-  });
-
-  document.addEventListener("keydown", event => {
-    if (event.key === "Escape") {
-      setMenu(false);
-    }
+    if (event.target.closest("a")) closeMenu();
   });
 
   document.addEventListener("click", event => {
-    if (
-      nav.classList.contains("open") &&
-      !nav.contains(event.target)
-    ) {
-      setMenu(false);
-    }
+    if (!nav.contains(event.target)) closeMenu();
   });
 
-  window.matchMedia("(min-width: 900px)")
-    .addEventListener("change", () => setMenu(false));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeMenu();
+  });
 }
 
 /* =====================================================
@@ -147,52 +115,38 @@ if (nav && menu) {
 
 const topButton = $("#top");
 
-const onScroll = () => {
-  if (nav) {
-    nav.classList.toggle("scrolled", window.scrollY > 20);
-  }
+function updateHeader() {
+  nav?.classList.toggle("scrolled", window.scrollY > 20);
 
   if (topButton) {
     topButton.hidden = window.scrollY < 600;
   }
-};
+}
 
-window.addEventListener("scroll", onScroll, {
+window.addEventListener("scroll", updateHeader, {
   passive: true
 });
 
-onScroll();
+updateHeader();
 
-if (topButton) {
-  topButton.addEventListener("click", () => {
-    scrollTo({
-      top: 0,
-      behavior: reducedMotion.matches ? "auto" : "smooth"
-    });
-  });
-}
+topButton?.addEventListener("click", scrollToTop);
 
 /* =====================================================
    IMAGE LOADER
 ===================================================== */
 
-const preloadImage = (src, callback) => {
-  const url = safeURL(src);
+function loadImage(filename) {
+  return new Promise((resolve, reject) => {
+    const image = new Image();
 
-  if (!url) return;
+    image.onload = () => resolve(image);
+    image.onerror = () => reject(
+      new Error("Unable to load image: " + filename)
+    );
 
-  const img = new Image();
-
-  img.onload = () => {
-    if (callback) callback(img);
-  };
-
-  img.onerror = () => {
-    console.warn("RC STUDIOS: Image unavailable:", src);
-  };
-
-  img.src = url;
-};
+    image.src = assetURL(filename);
+  });
+}
 
 /* =====================================================
    HERO IMAGE
@@ -201,13 +155,17 @@ const preloadImage = (src, callback) => {
 const heroArt = $("#heroArt");
 
 if (heroArt && SITE.heroImage) {
-  preloadImage(SITE.heroImage, () => {
-    heroArt.style.backgroundImage =
-      `url("${SITE.heroImage}")`;
+  loadImage(SITE.heroImage)
+    .then(image => {
+      heroArt.style.backgroundImage =
+        `url("${image.src}")`;
 
-    heroArt.classList.add("has-image");
-    heroArt.textContent = "";
-  });
+      heroArt.classList.add("has-image");
+
+      const placeholder = heroArt.querySelector("span");
+      placeholder?.remove();
+    })
+    .catch(error => console.warn(error.message));
 }
 
 /* =====================================================
@@ -216,13 +174,15 @@ if (heroArt && SITE.heroImage) {
 
 const appIcon = $("#appIcon");
 
-if (appIcon && SITE.iconImage) {
-  preloadImage(SITE.iconImage, img => {
-    img.alt = "REDLINE1 app icon";
-    img.loading = "lazy";
+if (appIcon) {
+  loadImage(SITE.iconImage)
+    .then(image => {
+      image.alt = "REDLINE1 App Icon";
+      image.loading = "lazy";
 
-    appIcon.replaceChildren(img);
-  });
+      appIcon.replaceChildren(image);
+    })
+    .catch(error => console.warn(error.message));
 }
 
 /* =====================================================
@@ -231,81 +191,89 @@ if (appIcon && SITE.iconImage) {
 
 const gallery = $("#gallery");
 const viewer = $("#viewer");
-
 const bigImage = $("#big");
 const caption = $("#caption");
 const previousButton = $("#prev");
 const nextButton = $("#next");
 
-const screenshots = SITE.screenshots.filter(
-  shot => shot && typeof shot.src === "string"
-);
+const screenshots = SITE.screenshots;
 
 let currentIndex = 0;
-let galleryOpener = null;
+let lastOpenedButton = null;
 
-const showScreenshot = index => {
+if (gallery) {
+  gallery.replaceChildren();
+
+  gallery.style.display = "grid";
+  gallery.style.gridTemplateColumns =
+    "repeat(auto-fit, minmax(min(100%, 240px), 1fr))";
+  gallery.style.gap = "18px";
+
+  screenshots.forEach((shot, index) => {
+    const button = createElement("button", "", "shot");
+
+    button.type = "button";
+    button.style.display = "block";
+    button.style.width = "100%";
+    button.style.padding = "0";
+    button.style.overflow = "hidden";
+    button.style.cursor = "pointer";
+
+    button.setAttribute(
+      "aria-label",
+      `View screenshot ${index + 1}`
+    );
+
+    const image = createElement("img");
+
+    image.src = assetURL(shot.src);
+    image.alt = shot.alt;
+    image.loading = "lazy";
+    image.decoding = "async";
+
+    image.style.display = "block";
+    image.style.width = "100%";
+    image.style.height = "auto";
+    image.style.aspectRatio = "16 / 9";
+    image.style.objectFit = "cover";
+
+    image.onerror = () => {
+      console.error("Screenshot failed:", image.src);
+      button.classList.add("failed");
+      button.disabled = true;
+    };
+
+    button.appendChild(image);
+
+    button.addEventListener("click", () => {
+      if (!viewer || !bigImage) return;
+
+      lastOpenedButton = button;
+      showScreenshot(index);
+
+      if (typeof viewer.showModal === "function") {
+        viewer.showModal();
+      }
+    });
+
+    gallery.appendChild(button);
+  });
+}
+
+function showScreenshot(index) {
   if (!screenshots.length || !bigImage) return;
 
   currentIndex =
     (index + screenshots.length) % screenshots.length;
 
-  const screenshot = screenshots[currentIndex];
+  const shot = screenshots[currentIndex];
 
-  bigImage.src = screenshot.src;
-
-  bigImage.alt =
-    screenshot.alt ||
-    `REDLINE1 screenshot ${currentIndex + 1}`;
+  bigImage.src = assetURL(shot.src);
+  bigImage.alt = shot.alt;
 
   if (caption) {
     caption.textContent =
-      `${bigImage.alt} (${currentIndex + 1} of ${screenshots.length})`;
-  }
-};
-
-if (gallery) {
-  if (screenshots.length) {
-    screenshots.forEach((shot, index) => {
-      const button = el("button", "", "shot");
-      button.type = "button";
-
-      button.setAttribute(
-        "aria-label",
-        `View screenshot ${index + 1}`
-      );
-
-      const img = el("img");
-
-      img.src = shot.src;
-      img.alt = shot.alt || `REDLINE1 screenshot ${index + 1}`;
-      img.loading = "lazy";
-
-      img.onerror = () => {
-        button.classList.add("failed");
-        button.disabled = true;
-        button.setAttribute("aria-label", "Screenshot unavailable");
-      };
-
-      button.append(img);
-
-      button.addEventListener("click", () => {
-        if (!viewer || !bigImage) return;
-
-        galleryOpener = button;
-        showScreenshot(index);
-
-        if (typeof viewer.showModal === "function") {
-          viewer.showModal();
-        }
-      });
-
-      gallery.append(button);
-    });
-  } else {
-    gallery.append(
-      el("p", "Screenshots coming soon.")
-    );
+      `${shot.alt} (${currentIndex + 1} of ${screenshots.length})`;
   }
 }
 
@@ -327,13 +295,11 @@ if (nextButton) {
 
 if (viewer) {
   viewer.addEventListener("click", event => {
-    if (event.target === viewer) {
-      viewer.close();
-    }
+    if (event.target === viewer) viewer.close();
   });
 
   viewer.addEventListener("close", () => {
-    galleryOpener?.focus();
+    lastOpenedButton?.focus();
   });
 
   viewer.addEventListener("keydown", event => {
@@ -348,46 +314,40 @@ if (viewer) {
 }
 
 /* =====================================================
-   RELEASE NOTES
+   RELEASE INFORMATION
 ===================================================== */
 
 const latestContainer = $("#latest");
 const versionsContainer = $("#versions");
 
-const createReleaseNotes = release => {
-  const box = el("div", "", "release-notes");
+function createReleaseNotes(release) {
+  const box = createElement("div", "", "release-notes");
 
   box.append(
-    el("p", release.date || "Date TBA", "date"),
-    el("p", release.description || "Release details coming soon.")
+    createElement("p", release.date, "date"),
+    createElement("p", release.description)
   );
 
-  if (Array.isArray(release.changes) && release.changes.length) {
-    const list = el("ul");
+  if (Array.isArray(release.changes)) {
+    const list = createElement("ul");
 
     release.changes.forEach(change => {
-      list.append(el("li", change));
+      list.appendChild(createElement("li", change));
     });
 
-    box.append(list);
+    box.appendChild(list);
   }
 
   return box;
-};
+}
 
-const releases = Array.isArray(RELEASES)
-  ? RELEASES
-  : [];
-
-const latest = releases[0];
+const latest = RELEASES[0];
 
 if (latest) {
-  if (latestContainer) {
-    latestContainer.replaceChildren(
-      el("h3", `Version ${latest.version}`),
-      createReleaseNotes(latest)
-    );
-  }
+  latestContainer?.replaceChildren(
+    createElement("h3", `Version ${latest.version}`),
+    createReleaseNotes(latest)
+  );
 
   ["version", "date", "size"].forEach(key => {
     const field = $(`[data-field="${key}"]`);
@@ -396,48 +356,31 @@ if (latest) {
       field.textContent = latest[key] || "TBA";
     }
   });
-} else {
-  latestContainer?.append(
-    el("p", "Release information coming soon.")
-  );
 }
 
 if (versionsContainer) {
   versionsContainer.replaceChildren();
 
-  releases.forEach((release, index) => {
-    const item = el("details", "", "version-item");
+  RELEASES.forEach((release, index) => {
+    const item = createElement("details", "", "version-item");
 
     item.open = index === 0;
 
     item.append(
-      el("summary", `Version ${release.version}`),
+      createElement("summary", `Version ${release.version}`),
       createReleaseNotes(release)
     );
 
-    const downloadURL = safeURL(
-      index === 0
-        ? APK_DOWNLOAD_URL
-        : release.url
+    const link = createElement(
+      "a",
+      `Download version ${release.version}`
     );
 
-    if (downloadURL) {
-      const link = el(
-        "a",
-        `Download version ${release.version}`
-      );
+    link.href = release.url || APK_DOWNLOAD_URL;
+    link.rel = "noopener noreferrer";
 
-      link.href = downloadURL;
-      link.rel = "noopener noreferrer";
-
-      item.append(link);
-    } else {
-      item.append(
-        el("p", "Download coming soon.", "date")
-      );
-    }
-
-    versionsContainer.append(item);
+    item.appendChild(link);
+    versionsContainer.appendChild(item);
   });
 }
 
@@ -446,27 +389,11 @@ if (versionsContainer) {
 ===================================================== */
 
 const apkButton = $("#apk");
-const status = $("#status");
-
-const downloadURL = safeURL(APK_DOWNLOAD_URL);
 
 if (apkButton) {
-  if (downloadURL) {
-    apkButton.href = downloadURL;
-    apkButton.removeAttribute("aria-disabled");
-  } else {
-    apkButton.removeAttribute("href");
-    apkButton.setAttribute("aria-disabled", "true");
-
-    apkButton.addEventListener("click", event => {
-      event.preventDefault();
-
-      if (status) {
-        status.textContent =
-          "REDLINE1 is coming soon. Please check back later.";
-      }
-    });
-  }
+  apkButton.href = APK_DOWNLOAD_URL;
+  apkButton.target = "_blank";
+  apkButton.rel = "noopener noreferrer";
 }
 
 /* =====================================================
@@ -475,18 +402,18 @@ if (apkButton) {
 
 const contact = $("#contact");
 
-if (
-  contact &&
-  /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(SITE.supportEmail)
-) {
-  const link = el(
+if (contact) {
+  const emailLink = createElement(
     "a",
-    `Contact / Support: ${SITE.supportEmail}`
+    SITE.supportEmail
   );
 
-  link.href = `mailto:${SITE.supportEmail}`;
+  emailLink.href = `mailto:${SITE.supportEmail}`;
 
-  contact.replaceChildren(link);
+  contact.replaceChildren(
+    document.createTextNode("Support email: "),
+    emailLink
+  );
 }
 
 /* =====================================================
@@ -507,26 +434,20 @@ const revealSections = document.querySelectorAll(".reveal");
 
 if (
   "IntersectionObserver" in window &&
-  !reducedMotion.matches
+  !prefersReducedMotion.matches
 ) {
-  const observer = new IntersectionObserver(
-    entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("in");
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    {
-      rootMargin: "0px 0px -40px 0px",
-      threshold: 0.05
-    }
-  );
-
-  revealSections.forEach(section => {
-    observer.observe(section);
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("in");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.05
   });
+
+  revealSections.forEach(section => observer.observe(section));
 } else {
   revealSections.forEach(section => {
     section.classList.add("in");
@@ -534,19 +455,10 @@ if (
 }
 
 /* =====================================================
-   FINAL STATUS
+   INITIALIZATION
 ===================================================== */
 
-console.log(
-  "RC STUDIOS | REDLINE1 Official Website initialized."
-);
-
-console.log(
-  "Screenshots configured:",
-  screenshots.length
-);
-
-console.log(
-  "APK download configured:",
-  Boolean(downloadURL)
-);
+console.log("RC STUDIOS website initialized.");
+console.log("Screenshots configured:", screenshots.length);
+console.log("Screenshot gallery:", gallery ? "FOUND" : "NOT FOUND");
+console.log("Release:", latest?.version || "NONE");
