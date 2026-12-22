@@ -16,35 +16,15 @@ const SITE = {
 
   // Screenshot filenames must match the uploaded files exactly.
   screenshots: [
-    {
-      src: "REDLINE1_Screenshot_01.png",
-      alt: "REDLINE1 gameplay screenshot 1"
-    },
-    {
-      src: "REDLINE1_Screenshot_02.png",
-      alt: "REDLINE1 gameplay screenshot 2"
-    },
-    {
-      src: "REDLINE1_Screenshot_03.png",
-      alt: "REDLINE1 gameplay screenshot 3"
-    },
-    {
-      src: "REDLINE1_Screenshot_04.png",
-      alt: "REDLINE1 gameplay screenshot 4"
-    },
-    {
-      src: "REDLINE1_Screenshot_05.png",
-      alt: "REDLINE1 gameplay screenshot 5"
-    },
-    {
-      src: "REDLINE1_Screenshot_06.png",
-      alt: "REDLINE1 gameplay screenshot 6"
-    },
-    {
-      src: "REDLINE1_Screenshot_07.png",
-      alt: "REDLINE1 gameplay screenshot 7"
-    }
-  ],
+  { src: "REDLINE1_Screenshot_01.jpg", alt: "REDLINE1 gameplay screenshot 1" },
+  { src: "REDLINE1_Screenshot_02.jpg", alt: "REDLINE1 gameplay screenshot 2" },
+  { src: "REDLINE1_Screenshot_03.jpg", alt: "REDLINE1 gameplay screenshot 3" },
+  { src: "REDLINE1_Screenshot_04.jpg", alt: "REDLINE1 gameplay screenshot 4" },
+  { src: "REDLINE1_Screenshot_05.jpg", alt: "REDLINE1 gameplay screenshot 5" },
+  { src: "REDLINE1_Screenshot_06.jpg", alt: "REDLINE1 gameplay screenshot 6" },
+  { src: "REDLINE1_Screenshot_07.jpg", alt: "REDLINE1 gameplay screenshot 7" }
+],
+   
 
   supportEmail: "rcstudiosupport@gmail.com"
 };
