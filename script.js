@@ -9,7 +9,7 @@ const APK_DOWNLOAD_URL =
   "https://github.com/RCSTUDIOS-GAMEDEV/rc-studios-official/releases/download/v1.0.0/REDLINE1_v1.0.0.apk";
 
 const SITE = {
-  heroImage: "",
+  heroImage: "REDLINE1_Hero.png",
 
   // App icon in the repository root
   iconImage: "Redline1_appicon.png",
