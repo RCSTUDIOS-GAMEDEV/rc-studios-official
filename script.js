@@ -7,7 +7,7 @@ const APK_DOWNLOAD_URL =
 
 const SITE = {
   heroImage: "",
-  iconImage: "",
+  iconImage: "Redline1_appicon.png",
   screenshots: [],
   supportEmail: "rcstudiosupport@gmail.com"
 };
