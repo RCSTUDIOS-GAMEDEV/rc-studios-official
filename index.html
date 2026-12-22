@@ -9,10 +9,13 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="REDLINE1 by RC STUDIOS">
   <meta property="og:description" content="PLAY • RACE • EXPLORE. Download the Android racing game.">
-  <!-- After publishing, add full URLs:
+  <meta property="og:site_name" content="RC STUDIOS">
+  <!-- Link previews need your real address. Replace USERNAME/REPO, then remove this comment's opening and closing marks.
   <meta property="og:url" content="https://USERNAME.github.io/REPO/">
-  <meta property="og:image" content="https://USERNAME.github.io/REPO/assets/share.jpg"> -->
+  <meta property="og:image" content="https://USERNAME.github.io/REPO/assets/share.png">
+  -->
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;600&family=Saira+Condensed:ital,wght@0,600;1,800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
@@ -28,13 +31,13 @@
       <a href="#screenshots">Screenshots</a>
       <a href="#news">What's New</a>
       <a href="#download">Download</a>
-      <a href="#privacy">Privacy Policy</a>
+      <a href="privacy.html">Privacy Policy</a>
     </nav>
   </header>
 
   <main>
     <section class="hero" id="home">
-      <div class="hero-art" id="heroArt"><span>Image placeholder: cinematic car art (assets/hero.jpg)</span></div>
+      <div class="hero-art" id="heroArt"><span>Race artwork coming soon</span></div>
       <div class="hero-copy">
         <h1>REDLINE1</h1>
         <p class="tagline">PLAY • RACE • EXPLORE</p>
@@ -78,10 +81,10 @@
           <div><h3>REDLINE1</h3><p>by RC STUDIOS</p></div>
         </div>
         <dl>
-          <div><dt>Version</dt><dd data-field="version">TBA</dd></div>
-          <div><dt>Released</dt><dd data-field="date">TBA</dd></div>
+          <div><dt>Version</dt><dd data-field="version">Coming soon</dd></div>
+          <div><dt>Released</dt><dd data-field="date">Coming soon</dd></div>
           <div><dt>Platform</dt><dd>Android</dd></div>
-          <div><dt>APK size</dt><dd data-field="size">TBA</dd></div>
+          <div><dt>APK size</dt><dd data-field="size">Coming soon</dd></div>
         </dl>
         <a class="btn primary wide" id="apk" href="#download">DOWNLOAD APK</a>
         <p id="status" role="status"></p>
@@ -99,25 +102,26 @@
       <h2>Version history</h2>
       <div id="versions"></div>
     </section>
-
-    <section id="privacy" class="reveal">
-      <h2>Privacy Policy</h2>
-      <p class="todo">Placeholder: paste your actual privacy policy here before publishing. It should say what data REDLINE1 collects, why, who receives it, and how players can contact you.</p>
-    </section>
   </main>
 
   <footer>
     <strong>RC STUDIOS</strong>
     <p>REDLINE1<br>PLAY • RACE • EXPLORE</p>
-    <p><a href="#privacy">Privacy Policy</a></p>
-    <p id="contact">Contact / Support: coming soon</p>
+    <p><a href="privacy.html">Privacy Policy</a></p>
+    <p id="contact">Support email: coming soon</p>
     <p>© <span id="year">2026</span> RC STUDIOS. All rights reserved.</p>
   </footer>
 
   <dialog id="viewer" aria-label="Screenshot viewer">
-    <form method="dialog"><button class="btn">Close</button></form>
-    <img alt="">
+    <form method="dialog" class="bar">
+      <button type="button" class="btn" id="prev">Previous</button>
+      <button type="button" class="btn" id="next">Next</button>
+      <button class="btn">Close</button>
+    </form>
+    <img id="big" alt="">
+    <p id="caption" aria-live="polite"></p>
   </dialog>
+  <button type="button" class="btn primary" id="top" hidden>Back to top</button>
   <noscript><p class="todo">Turn on JavaScript to see releases and download the APK.</p></noscript>
 </body>
 </html>
