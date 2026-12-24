@@ -1,3 +1,10 @@
+
+/* =====================================================
+   RC STUDIOS | REDLINE1 OFFICIAL WEBSITE
+   COMPLETE WEBSITE SCRIPT
+   Version: 1.1
+===================================================== */
+
 const SITE_BASE =
   "https://rcstudios-gamedev.github.io/rc-studios-official/";
 
@@ -29,7 +36,7 @@ const RELEASES = [
   {
     version: "1.0.0",
     date: "December 22, 2026",
-    size: "TBA",
+    size: "270.95 MB",
 
     description:
       "The first official release of REDLINE1 by RC STUDIOS.",
@@ -240,7 +247,7 @@ if (appIcon && SITE.iconImage) {
 
       icon.src = image.src;
       icon.alt = "REDLINE1 App Icon";
-      icon.loading = "lazy";
+      icon.loading = "eager";
       icon.decoding = "async";
 
       icon.style.display = "block";
@@ -251,12 +258,21 @@ if (appIcon && SITE.iconImage) {
       appIcon.replaceChildren(icon);
 
       appIcon.classList.add("has-image");
+      appIcon.classList.remove("icon-fallback");
     })
     .catch(error => {
       console.warn(
         "[REDLINE1] App icon error:",
         error.message
       );
+
+      appIcon.classList.add("icon-fallback");
+
+      if (!appIcon.querySelector("span")) {
+        appIcon.appendChild(
+          createElement("span", "R1")
+        );
+      }
     });
 }
 
@@ -396,6 +412,7 @@ if (gallery) {
 
       button.classList.add("failed");
       button.disabled = true;
+
       button.setAttribute(
         "aria-label",
         `Screenshot ${index + 1} unavailable`
@@ -711,6 +728,11 @@ console.log(
 console.log(
   "Release:",
   latest?.version || "NONE"
+);
+
+console.log(
+  "APK size:",
+  latest?.size || "TBA"
 );
 
 console.log(
