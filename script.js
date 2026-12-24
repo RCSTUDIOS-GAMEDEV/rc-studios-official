@@ -1,8 +1,4 @@
 
-/* =====================================================
-   RC STUDIOS | REDLINE1 OFFICIAL WEBSITE
-   FULL FIXED SCRIPT
-===================================================== */
 
 const SITE_BASE =
   "https://rcstudios-gamedev.github.io/rc-studios-official/";
