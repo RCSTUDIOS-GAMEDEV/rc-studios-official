@@ -679,32 +679,111 @@ footer a {
 
 
 
-/* ===== ANNOUNCEMENT CONTENT ===== */
+
+/* =====================================================
+   ANNOUNCEMENTS - REDLINE1 NEWSROOM
+===================================================== */
+
+#announcements {
+  scroll-margin-top: 6rem;
+}
+
+#announcements > .lead {
+  margin-bottom: 2rem;
+}
+
+.announcements-list {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.announcement {
+  padding: clamp(1rem, 3vw, 2rem);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--red);
+  border-radius: 10px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.16);
+}
+
+.announcement-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .6rem;
+  margin-bottom: 1rem;
+  color: var(--muted);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+
+.announcement-category {
+  padding: .3rem .7rem;
+  color: white;
+  background: rgba(227,18,28,.16);
+  border: 1px solid rgba(227,18,28,.45);
+  border-radius: 4px;
+}
+
+.announcement h3 {
+  margin-bottom: .8rem;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+}
+
+.announcement > p {
+  color: var(--muted);
+  margin: .6rem 0;
+}
 
 .announcement details {
-  margin-top: .8rem;
+  margin-top: .6rem;
   border-top: 1px solid var(--line);
 }
 
 .announcement summary {
   cursor: pointer;
-  padding: .8rem 0 .2rem;
+  list-style: none;
+  padding: .9rem 2rem .9rem 0;
   font-weight: 700;
+  position: relative;
 }
 
-.announcement summary::marker,
-.announcement li::marker {
+.announcement summary::-webkit-details-marker {
+  display: none;
+}
+
+.announcement summary::after {
+  content: "+";
+  position: absolute;
+  right: .2rem;
+  color: var(--red);
+  font-size: 1.3rem;
+}
+
+.announcement details[open] summary::after {
+  content: "−";
+}
+
+.announcement summary:hover {
   color: var(--red);
 }
 
 .announcement ul {
-  margin: .5rem 0;
-  padding-left: 1.2rem;
+  padding-left: 1.3rem;
+  margin-bottom: 1rem;
   color: var(--muted);
 }
 
 .announcement li {
-  margin-bottom: .3rem;
+  margin-bottom: .55rem;
+  line-height: 1.6;
+}
+
+.announcement li::marker {
+  color: var(--red);
 }
 
 .announcement li strong {
@@ -712,7 +791,24 @@ footer a {
 }
 
 .announcement p.announcement-closing {
-  margin-top: 1rem;
+  margin-top: 1.2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
   color: var(--text);
   font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .announcement {
+    padding: 1rem;
+  }
+
+  .announcement-meta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .announcement h3 {
+    font-size: 1.4rem;
+  }
 }
