@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -19,12 +18,13 @@
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600;700;800&family=Saira+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="./style.css?v=6">
+  <link rel="stylesheet" href="./style.css?v=7">
 
   <script src="./script.js?v=5" defer></script>
 </head>
@@ -34,6 +34,7 @@
   <!-- NAVIGATION -->
 
   <header class="nav">
+
     <a class="brand" href="#home" aria-label="RC STUDIOS Home">
       RC STUDIOS
     </a>
@@ -47,6 +48,7 @@
     </button>
 
     <nav id="links" aria-label="Main navigation">
+
       <a href="#home">Home</a>
       <a href="#about">About</a>
       <a href="#screenshots">Screenshots</a>
@@ -54,7 +56,9 @@
       <a href="#announcements">Announcements</a>
       <a href="#download">Download</a>
       <a href="./privacy.html">Privacy Policy</a>
+
     </nav>
+
   </header>
 
   <main>
@@ -83,6 +87,7 @@
         </p>
 
         <div class="actions">
+
           <a class="btn primary" href="#download">
             DOWNLOAD REDLINE1
           </a>
@@ -90,11 +95,13 @@
           <a class="btn" href="#about">
             EXPLORE THE GAME
           </a>
+
         </div>
 
         <div class="tach" aria-hidden="true"></div>
 
       </div>
+
     </section>
 
     <!-- ABOUT -->
@@ -144,6 +151,7 @@
         </li>
 
       </ul>
+
     </section>
 
     <!-- SCREENSHOTS -->
@@ -178,125 +186,370 @@
 
     </section>
 
-    <article class="announcement">
-  <div class="announcement-meta">
-    <span class="announcement-category">GAME UPDATE</span>
-    <time datetime="2026-12-24">DECEMBER 24, 2026</time>
-  </div>
+    <!-- OFFICIAL ANNOUNCEMENTS -->
 
-  <h3>REDLINE1 v1.1: Realism Update</h3>
-  <p>The city district now looks and feels more like a real Philippine street.</p>
+    <section id="announcements" class="reveal">
 
-  <details open>
-    <summary>Roads</summary>
-    <ul>
-      <li>Added asphalt patches, cracks, manholes, drainage grates and skid marks</li>
-      <li>Added stop lines, lane arrows, "BAGAL" road markings and painted curbs</li>
-    </ul>
-  </details>
+      <p class="eyebrow">RC STUDIOS NEWSROOM</p>
 
-  <details>
-    <summary>Street Life</summary>
-    <ul>
-      <li>Parked cars, tricycles, jeepneys and motorcycles on side roads</li>
-      <li>Street food carts, trash bins, hydrants, plants and road signs</li>
-      <li>Fiesta banderitas, utility transformers, hanging wires and traffic light posts</li>
-    </ul>
-  </details>
+      <h2>ANNOUNCEMENTS</h2>
 
-  <details>
-    <summary>Buildings</summary>
-    <ul>
-      <li>Added downpipes, aircon units, electric meters and rooftop rebar</li>
-      <li>Added window grills, hanging laundry, monobloc chairs and softdrink crates</li>
-    </ul>
-  </details>
+      <p class="lead">
+        Stay updated with the latest news, game updates,
+        important notices, and announcements from RC STUDIOS.
+      </p>
 
-  <details>
-    <summary>Atmosphere</summary>
-    <ul>
-      <li>Warmer sunlight and soft distance haze</li>
-      <li>Improved sign display so text no longer shows through walls</li>
-    </ul>
-  </details>
+      <div class="announcements-list">
 
-  <details>
-    <summary>Car Shop</summary>
-    <ul>
-      <li>Fixed the car preview being hidden behind the menu background</li>
-      <li>New layout: car details on the left, car selection and buy button on the right</li>
-      <li>Auto Rotate button now shows whether it is ON or OFF</li>
-      <li>Purchase confirmation now blocks the buttons behind it</li>
-    </ul>
-  </details>
+        <!-- ANNOUNCEMENT 1: REALISM UPDATE -->
 
-  <details>
-    <summary>Stability and Performance</summary>
-    <ul>
-      <li>Fixed possible errors from car preview physics and menu input</li>
-      <li>Improved car preview setup to prevent unwanted driving controls in the shop</li>
-      <li>Reduced unnecessary cash display updates for mobile devices</li>
-    </ul>
-  </details>
+        <article class="announcement">
 
-  <details>
-    <summary>Garage: What's new</summary>
-    <ul>
-      <li><strong>Customize button:</strong> Jump straight from the garage to the showroom with your chosen car.</li>
-      <li><strong>Easier car selection:</strong> Switch between cars using the new tabs, and see which ones are owned, selected or locked.</li>
-      <li><strong>Your style on display:</strong> Your paint, rims, wheel size and extras now show on your car in the garage.</li>
-      <li><strong>Improved showroom:</strong> Pick colors from new swatches, adjust your wheel size and turn extras on or off.</li>
-      <li><strong>Auto-save:</strong> Your changes are saved as you make them.</li>
-      <li><strong>Factory reset:</strong> Want a fresh start? Restore your car's original look.</li>
-    </ul>
-  </details>
+          <div class="announcement-meta">
 
-  <p class="announcement-closing">The garage has a fresh look, and customizing your ride is now just one tap away!</p>
-</article>
+            <span class="announcement-category">
+              GAME UPDATE
+            </span>
 
-<article class="announcement">
-  <div class="announcement-meta">
-    <span class="announcement-category">AUDIO UPDATE</span>
-    <time datetime="2026-12-24">DECEMBER 24, 2026</time>
-  </div>
+            <time datetime="2026-12-24">
+              DECEMBER 24, 2026
+            </time>
 
-  <h3>Vehicle Engine Audio Improvements</h3>
+          </div>
 
-  <details open>
-    <summary>KAZEN RZ-01 – Supercharged V8 Engine</summary>
-    <ul>
-      <li>Added a new V8-inspired engine sound.</li>
-      <li>Improved engine idle rumble.</li>
-      <li>Added aggressive acceleration and high-RPM engine roar.</li>
-      <li>Improved engine audio response based on throttle input.</li>
-      <li>Added simulated RPM changes during automatic gear shifts.</li>
-    </ul>
-  </details>
+          <h3>REDLINE1 v1.1: REALISM UPDATE</h3>
 
-  <details>
-    <summary>HAYATE RS – Turbocharged Inline-4 Engine</summary>
-    <ul>
-      <li>Introducing a distinct turbocharged engine sound identity.</li>
-      <li>Planned high-revving acceleration audio.</li>
-      <li>Turbo spool and whistle sound effects.</li>
-      <li>Dynamic engine pitch and RPM response.</li>
-      <li>Simulated gear-shift audio transitions.</li>
-    </ul>
-  </details>
+          <p>
+            The city district now looks and feels more like a real
+            Philippine street.
+          </p>
 
-  <details>
-    <summary>🔊 Audio System Improvements</summary>
-    <ul>
-      <li>Improved engine audio transitions.</li>
-      <li>Better synchronization between acceleration and engine RPM.</li>
-      <li>Enhanced vehicle sound differentiation.</li>
-      <li>Improved overall racing audio experience.</li>
-    </ul>
-  </details>
+          <!-- ROADS -->
 
-  <p>REDLINE1 is getting louder, more responsive, and more immersive.</p>
-  <p class="announcement-closing">Feel the engine. Hear the speed. Own the streets.</p>
-</article>
+          <details open>
+
+            <summary>Roads</summary>
+
+            <ul>
+              <li>
+                Added asphalt patches, cracks, manholes,
+                drainage grates and skid marks.
+              </li>
+
+              <li>
+                Added stop lines, lane arrows, "BAGAL"
+                road markings and painted curbs.
+              </li>
+            </ul>
+
+          </details>
+
+          <!-- STREET LIFE -->
+
+          <details>
+
+            <summary>Street Life</summary>
+
+            <ul>
+              <li>
+                Parked cars, tricycles, jeepneys and motorcycles
+                on side roads.
+              </li>
+
+              <li>
+                Street food carts, trash bins, hydrants,
+                plants and road signs.
+              </li>
+
+              <li>
+                Fiesta banderitas, utility transformers,
+                hanging wires and traffic light posts.
+              </li>
+            </ul>
+
+          </details>
+
+          <!-- BUILDINGS -->
+
+          <details>
+
+            <summary>Buildings</summary>
+
+            <ul>
+              <li>
+                Added downpipes, aircon units, electric meters
+                and rooftop rebar.
+              </li>
+
+              <li>
+                Added window grills, hanging laundry,
+                monobloc chairs and softdrink crates.
+              </li>
+            </ul>
+
+          </details>
+
+          <!-- ATMOSPHERE -->
+
+          <details>
+
+            <summary>Atmosphere</summary>
+
+            <ul>
+              <li>Warmer sunlight and soft distance haze.</li>
+
+              <li>
+                Improved sign display so text no longer
+                shows through walls.
+              </li>
+            </ul>
+
+          </details>
+
+          <!-- CAR SHOP -->
+
+          <details>
+
+            <summary>Car Shop</summary>
+
+            <ul>
+              <li>
+                Fixed the car preview being hidden behind
+                the menu background.
+              </li>
+
+              <li>
+                New layout: car details on the left,
+                car selection and buy button on the right.
+              </li>
+
+              <li>
+                Auto Rotate button now shows whether
+                it is ON or OFF.
+              </li>
+
+              <li>
+                Purchase confirmation now blocks
+                the buttons behind it.
+              </li>
+            </ul>
+
+          </details>
+
+          <!-- STABILITY -->
+
+          <details>
+
+            <summary>Stability and Performance</summary>
+
+            <ul>
+              <li>
+                Fixed possible errors from car preview
+                physics and menu input.
+              </li>
+
+              <li>
+                Improved car preview setup to prevent
+                unwanted driving controls in the shop.
+              </li>
+
+              <li>
+                Reduced unnecessary cash display updates
+                for mobile devices.
+              </li>
+            </ul>
+
+          </details>
+
+          <!-- GARAGE -->
+
+          <details>
+
+            <summary>Garage: What's New</summary>
+
+            <ul>
+
+              <li>
+                <strong>Customize Button:</strong>
+                Jump straight from the garage to the showroom
+                with your chosen car.
+              </li>
+
+              <li>
+                <strong>Easier Car Selection:</strong>
+                Switch between cars using the new tabs,
+                and see which ones are owned, selected or locked.
+              </li>
+
+              <li>
+                <strong>Your Style on Display:</strong>
+                Your paint, rims, wheel size and extras
+                now show on your car in the garage.
+              </li>
+
+              <li>
+                <strong>Improved Showroom:</strong>
+                Pick colors from new swatches, adjust your
+                wheel size and turn extras on or off.
+              </li>
+
+              <li>
+                <strong>Auto-Save:</strong>
+                Your changes are saved as you make them.
+              </li>
+
+              <li>
+                <strong>Factory Reset:</strong>
+                Want a fresh start? Restore your car's
+                original look.
+              </li>
+
+            </ul>
+
+          </details>
+
+          <p class="announcement-closing">
+            The garage has a fresh look, and customizing
+            your ride is now just one tap away!
+          </p>
+
+        </article>
+
+        <!-- ANNOUNCEMENT 2: ENGINE AUDIO -->
+
+        <article class="announcement">
+
+          <div class="announcement-meta">
+
+            <span class="announcement-category">
+              AUDIO UPDATE
+            </span>
+
+            <time datetime="2026-12-24">
+              DECEMBER 24, 2026
+            </time>
+
+          </div>
+
+          <h3>VEHICLE ENGINE AUDIO IMPROVEMENTS</h3>
+
+          <p>
+            REDLINE1 is getting louder, more responsive,
+            and more immersive.
+          </p>
+
+          <!-- KAZEN -->
+
+          <details open>
+
+            <summary>
+              KAZEN RZ-01 – Supercharged V8 Engine
+            </summary>
+
+            <ul>
+
+              <li>Added a new V8-inspired engine sound.</li>
+
+              <li>Improved engine idle rumble.</li>
+
+              <li>
+                Added aggressive acceleration and
+                high-RPM engine roar.
+              </li>
+
+              <li>
+                Improved engine audio response
+                based on throttle input.
+              </li>
+
+              <li>
+                Added simulated RPM changes during
+                automatic gear shifts.
+              </li>
+
+            </ul>
+
+          </details>
+
+          <!-- HAYATE -->
+
+          <details>
+
+            <summary>
+              HAYATE RS – Turbocharged Inline-4 Engine
+            </summary>
+
+            <ul>
+
+              <li>
+                Introducing a distinct turbocharged
+                engine sound identity.
+              </li>
+
+              <li>
+                Planned high-revving acceleration audio.
+              </li>
+
+              <li>
+                Turbo spool and whistle sound effects.
+              </li>
+
+              <li>
+                Dynamic engine pitch and RPM response.
+              </li>
+
+              <li>
+                Simulated gear-shift audio transitions.
+              </li>
+
+            </ul>
+
+          </details>
+
+          <!-- AUDIO SYSTEM -->
+
+          <details>
+
+            <summary>
+              🔊 Audio System Improvements
+            </summary>
+
+            <ul>
+
+              <li>Improved engine audio transitions.</li>
+
+              <li>
+                Better synchronization between
+                acceleration and engine RPM.
+              </li>
+
+              <li>
+                Enhanced vehicle sound differentiation.
+              </li>
+
+              <li>
+                Improved overall racing audio experience.
+              </li>
+
+            </ul>
+
+          </details>
+
+          <p>
+            REDLINE1 is getting louder, more responsive,
+            and more immersive.
+          </p>
+
+          <p class="announcement-closing">
+            Feel the engine. Hear the speed. Own the streets.
+          </p>
+
+        </article>
+
+      </div>
+
+    </section>
+
     <!-- DOWNLOAD -->
 
     <section id="download" class="reveal">
@@ -350,7 +603,9 @@
           href="https://github.com/RCSTUDIOS-GAMEDEV/rc-studios-official/releases/download/v1.0.0/REDLINE1_v1.0.0.apk"
           target="_blank"
           rel="noopener noreferrer">
+
           DOWNLOAD APK
+
         </a>
 
         <p id="status" role="status"></p>
@@ -358,10 +613,24 @@
         <h3>HOW TO INSTALL</h3>
 
         <ol>
-          <li>Tap Download APK on your Android phone.</li>
-          <li>Open the downloaded APK file.</li>
-          <li>If prompted, allow your browser to install unknown apps.</li>
-          <li>Tap Install, then open REDLINE1.</li>
+
+          <li>
+            Tap Download APK on your Android phone.
+          </li>
+
+          <li>
+            Open the downloaded APK file.
+          </li>
+
+          <li>
+            If prompted, allow your browser to install
+            unknown apps.
+          </li>
+
+          <li>
+            Tap Install, then open REDLINE1.
+          </li>
+
         </ol>
 
       </div>
@@ -443,15 +712,19 @@
     class="btn primary"
     id="top"
     hidden>
+
     Back to top
+
   </button>
 
   <!-- NO JAVASCRIPT -->
 
   <noscript>
+
     <p class="todo">
       Please enable JavaScript to use all website features.
     </p>
+
   </noscript>
 
 </body>
