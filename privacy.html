@@ -1,6 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,195 +10,640 @@
 
   <meta
     name="description"
-    content="Privacy information for the REDLINE1 website by RC STUDIOS."
+    content="Read the Privacy Policy for REDLINE1 and RC STUDIOS, including website information, external services, and support contact details."
   >
 
+  <meta name="theme-color" content="#0c0d0f">
+
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <link
     href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600;700&family=Saira+Condensed:wght@600;700;800&display=swap"
     rel="stylesheet"
   >
 
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="./style.css?v=5">
 
   <style>
-    /* =================================
-       PRIVACY POLICY PAGE
-    ================================= */
+    /* =================================================
+       PRIVACY POLICY - RC STUDIOS
+    ================================================= */
 
-    .privacy-page {
-      width: min(100% - 36px, 850px);
+    .privacy-wrapper {
+      min-height: 100vh;
+      padding: 105px 20px 65px;
+      background:
+        radial-gradient(
+          circle at 85% 5%,
+          rgba(227, 18, 28, .09),
+          transparent 32rem
+        ),
+        var(--bg);
+    }
+
+    .privacy-container {
+      width: 100%;
+      max-width: 920px;
       margin: 0 auto;
-      padding: 110px 0 65px;
     }
 
-    .privacy-page h1 {
-      font-family: "Saira Condensed", sans-serif;
-      font-size: clamp(2rem, 5vw, 2.8rem);
-      line-height: 1.15;
-      margin-bottom: 8px;
-      letter-spacing: 0.5px;
+    /* HEADER */
+
+    .privacy-heading {
+      padding: 28px 0 30px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 25px;
     }
 
-    .privacy-updated {
-      font-size: 0.82rem;
-      color: #999;
-      margin-bottom: 32px;
-    }
-
-    .privacy-page h2 {
-      font-family: "Saira", sans-serif;
-      font-size: 1.05rem;
+    .privacy-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--red);
+      font-size: .72rem;
       font-weight: 700;
-      margin: 25px 0 8px;
-      color: #f1f1f1;
-    }
-
-    .privacy-page p,
-    .privacy-page li {
-      font-family: "Saira", sans-serif;
-      font-size: 0.9rem;
-      line-height: 1.75;
-      color: #b9bbc1;
-    }
-
-    .privacy-page p {
+      letter-spacing: .18em;
+      text-transform: uppercase;
       margin-bottom: 12px;
     }
 
-    .privacy-page ul {
-      padding-left: 22px;
-      margin: 10px 0 20px;
+    .privacy-label::before {
+      content: "";
+      width: 22px;
+      height: 2px;
+      background: var(--red);
     }
 
-    .privacy-page li {
-      margin-bottom: 6px;
+    .privacy-heading h1 {
+      font-size: clamp(2.4rem, 7vw, 4rem);
+      line-height: 1;
+      margin-bottom: 13px;
     }
 
-    .privacy-page a {
-      color: #e64b4b;
+    .privacy-heading > p {
+      max-width: 600px;
+      color: var(--muted);
+      font-size: .92rem;
+      line-height: 1.7;
+    }
+
+    /* INFORMATION CARD */
+
+    .privacy-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--red);
+      border-radius: 7px;
+      padding: 16px 18px;
+      margin-bottom: 24px;
+    }
+
+    .privacy-info-icon {
+      width: 38px;
+      height: 38px;
+      flex: none;
+      display: grid;
+      place-items: center;
+      background: rgba(227, 18, 28, .12);
+      color: #ff555d;
+      border-radius: 6px;
+      font-size: 1.1rem;
+    }
+
+    .privacy-info strong {
+      display: block;
+      font-size: .83rem;
+      margin-bottom: 2px;
+    }
+
+    .privacy-info span {
+      color: var(--muted);
+      font-size: .76rem;
+    }
+
+    /* CONTENT */
+
+    .privacy-content {
+      display: grid;
+      gap: 13px;
+    }
+
+    .privacy-section {
+      background: rgba(21, 23, 27, .82);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 21px 23px;
+      transition:
+        border-color .2s ease,
+        transform .2s ease;
+    }
+
+    .privacy-section:hover {
+      border-color: #49404a;
+    }
+
+    .privacy-section-heading {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 11px;
+    }
+
+    .privacy-number {
+      width: 29px;
+      height: 29px;
+      display: grid;
+      place-items: center;
+      flex: none;
+      background: rgba(227, 18, 28, .12);
+      color: #ff555d;
+      border: 1px solid rgba(227, 18, 28, .25);
+      border-radius: 5px;
+      font-size: .72rem;
+      font-weight: 700;
+    }
+
+    .privacy-section h2 {
+      font-family: "Saira", sans-serif;
+      font-size: 1rem;
+      font-style: normal;
+      font-weight: 700;
+      line-height: 1.4;
+      margin: 0;
+    }
+
+    .privacy-section p {
+      color: var(--muted);
+      font-size: .86rem;
+      line-height: 1.8;
+      margin-bottom: 10px;
+    }
+
+    .privacy-section p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* EXTERNAL LINKS */
+
+    .privacy-links {
+      display: grid;
+      gap: 9px;
+      margin-top: 15px;
+    }
+
+    .privacy-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      background: #0c0d0f;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      color: var(--text);
+      font-size: .82rem;
       text-decoration: none;
-      transition: color 0.2s ease;
+      transition:
+        border-color .2s ease,
+        background .2s ease;
     }
 
-    .privacy-page a:hover {
-      color: #ff7777;
+    .privacy-link:hover {
+      border-color: var(--red);
+      background: #171215;
+    }
+
+    .privacy-link span:last-child {
+      color: var(--red);
+      font-size: 1rem;
+    }
+
+    /* CONTACT CARD */
+
+    .privacy-contact {
+      margin-top: 18px;
+      padding: 23px;
+      background:
+        linear-gradient(
+          120deg,
+          rgba(227, 18, 28, .12),
+          transparent 75%
+        ),
+        var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .privacy-contact h2 {
+      font-family: "Saira", sans-serif;
+      font-size: 1.05rem;
+      margin-bottom: 7px;
+    }
+
+    .privacy-contact p {
+      color: var(--muted);
+      font-size: .85rem;
+      margin-bottom: 15px;
+    }
+
+    .privacy-email {
+      display: inline-block;
+      color: #ff555d;
+      font-size: .9rem;
+      font-weight: 600;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+
+    .privacy-email:hover {
       text-decoration: underline;
     }
 
-    .privacy-back {
-      display: inline-block;
-      margin-top: 20px;
-      font-size: 0.9rem;
-      font-weight: 600;
+    /* FOOTER NAVIGATION */
+
+    .privacy-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      border-top: 1px solid var(--line);
+      margin-top: 35px;
+      padding-top: 22px;
     }
+
+    .privacy-footer p {
+      color: var(--muted);
+      font-size: .76rem;
+    }
+
+    .privacy-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+      font-size: .82rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color .2s;
+    }
+
+    .privacy-back:hover {
+      color: #ff555d;
+    }
+
+    /* MOBILE */
 
     @media (max-width: 600px) {
-      .privacy-page {
-        width: calc(100% - 32px);
-        padding-top: 95px;
-        padding-bottom: 45px;
+
+      .privacy-wrapper {
+        padding: 88px 16px 45px;
       }
 
-      .privacy-page h1 {
-        font-size: 2rem;
+      .privacy-heading {
+        padding-top: 22px;
+        padding-bottom: 23px;
       }
 
-      .privacy-page h2 {
-        font-size: 1rem;
-        margin-top: 22px;
+      .privacy-heading h1 {
+        font-size: 2.5rem;
       }
 
-      .privacy-page p,
-      .privacy-page li {
-        font-size: 0.85rem;
-        line-height: 1.7;
+      .privacy-heading > p {
+        font-size: .84rem;
       }
+
+      .privacy-info {
+        padding: 13px;
+      }
+
+      .privacy-section {
+        padding: 17px 15px;
+      }
+
+      .privacy-section h2 {
+        font-size: .94rem;
+      }
+
+      .privacy-section p {
+        font-size: .82rem;
+      }
+
+      .privacy-contact {
+        padding: 18px;
+      }
+
+      .privacy-footer {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
     }
+
+    /* ACCESSIBILITY */
 
     @media (prefers-reduced-motion: reduce) {
-      .privacy-page a {
+
+      .privacy-section,
+      .privacy-link,
+      .privacy-back {
         transition: none;
       }
+
     }
+
   </style>
 </head>
 
 <body>
 
+  <!-- NAVIGATION -->
+
   <header class="nav scrolled">
-    <a class="brand" href="index.html">RC STUDIOS</a>
-    <a href="index.html">Back to home</a>
-  </header>
 
-  <main class="privacy-page">
-
-    <h1>Privacy Policy</h1>
-
-    <p class="privacy-updated">
-      Last updated: December 22, 2026
-    </p>
-
-    <h2>What this covers</h2>
-
-    <p>
-      This policy covers the REDLINE1 website run by RC STUDIOS.
-      It does not yet cover data handled by the REDLINE1 game.
-      The game's privacy information has not been published.
-    </p>
-
-    <h2>This website</h2>
-
-    <p>
-      The site's own code has no accounts, forms, advertising
-      or analytics, and it sets no cookies.
-    </p>
-
-    <h2>Other services</h2>
-
-    <p>
-      The site is hosted on GitHub Pages, APK files are downloaded
-      from GitHub, and fonts are loaded from Google Fonts.
-      These providers may receive technical data such as your
-      IP address and browser details, and handle it under their
-      own policies:
-    </p>
-
-    <ul>
-      <li>
-        <a
-          href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          GitHub Privacy Statement
-        </a>
-      </li>
-
-      <li>
-        <a
-          href="https://policies.google.com/privacy"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Google Privacy Policy
-        </a>
-      </li>
-    </ul>
-
-    <h2>If you contact us</h2>
-
-    <p>
-      If you email us, we receive your address and whatever
-      you write, and use them to reply.
-    </p>
-
-    <a class="privacy-back" href="index.html#home">
-      ← Return to REDLINE1
+    <a class="brand" href="./index.html">
+      RC STUDIOS
     </a>
 
+    <a
+      href="./index.html"
+      class="privacy-back"
+    >
+      Back to home
+    </a>
+
+  </header>
+
+
+  <!-- PRIVACY POLICY -->
+
+  <main class="privacy-wrapper">
+
+    <div class="privacy-container">
+
+      <!-- PAGE HEADING -->
+
+      <section class="privacy-heading">
+
+        <div class="privacy-label">
+          RC STUDIOS / LEGAL
+        </div>
+
+        <h1>Privacy Policy</h1>
+
+        <p>
+          Information about how the REDLINE1 website
+          handles information and uses external services.
+        </p>
+
+      </section>
+
+
+      <!-- LAST UPDATED -->
+
+      <div class="privacy-info">
+
+        <div class="privacy-info-icon">
+          &#128274;
+        </div>
+
+        <div>
+          <strong>Policy Information</strong>
+
+          <span>
+            Last updated: December 22, 2026
+          </span>
+        </div>
+
+      </div>
+
+
+      <!-- POLICY SECTIONS -->
+
+      <div class="privacy-content">
+
+
+        <!-- SECTION 01 -->
+
+        <section class="privacy-section">
+
+          <div class="privacy-section-heading">
+
+            <span class="privacy-number">01</span>
+
+            <h2>What This Policy Covers</h2>
+
+          </div>
+
+          <p>
+            This Privacy Policy covers the REDLINE1 website
+            operated by RC STUDIOS.
+          </p>
+
+          <p>
+            This policy does not yet cover personal data
+            collected or processed by the REDLINE1 game.
+            Separate game privacy information will be
+            provided when available.
+          </p>
+
+        </section>
+
+
+        <!-- SECTION 02 -->
+
+        <section class="privacy-section">
+
+          <div class="privacy-section-heading">
+
+            <span class="privacy-number">02</span>
+
+            <h2>Information on This Website</h2>
+
+          </div>
+
+          <p>
+            The website's own code does not provide user
+            accounts, contact forms, advertising, or
+            analytics, and does not intentionally set
+            cookies.
+          </p>
+
+          <p>
+            Basic website features such as navigation,
+            image galleries, and release information run
+            directly in your browser.
+          </p>
+
+        </section>
+
+
+        <!-- SECTION 03 -->
+
+        <section class="privacy-section">
+
+          <div class="privacy-section-heading">
+
+            <span class="privacy-number">03</span>
+
+            <h2>Third-Party Services</h2>
+
+          </div>
+
+          <p>
+            The website uses external services to provide
+            hosting, downloads, and fonts.
+          </p>
+
+          <p>
+            These services may process technical
+            information such as IP addresses, browser
+            information, and connection details under
+            their own privacy policies.
+          </p>
+
+          <div class="privacy-links">
+
+            <a
+              class="privacy-link"
+              href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>GitHub Privacy Statement</span>
+              <span>&#8599;</span>
+            </a>
+
+            <a
+              class="privacy-link"
+              href="https://policies.google.com/privacy"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>Google Privacy Policy</span>
+              <span>&#8599;</span>
+            </a>
+
+          </div>
+
+        </section>
+
+
+        <!-- SECTION 04 -->
+
+        <section class="privacy-section">
+
+          <div class="privacy-section-heading">
+
+            <span class="privacy-number">04</span>
+
+            <h2>Contacting RC STUDIOS</h2>
+
+          </div>
+
+          <p>
+            If you contact us through email, we receive
+            your email address and the information you
+            include in your message.
+          </p>
+
+          <p>
+            We use this information to respond to your
+            inquiry and provide support.
+          </p>
+
+        </section>
+
+
+        <!-- SECTION 05 -->
+
+        <section class="privacy-section">
+
+          <div class="privacy-section-heading">
+
+            <span class="privacy-number">05</span>
+
+            <h2>Changes to This Policy</h2>
+
+          </div>
+
+          <p>
+            RC STUDIOS may update this Privacy Policy
+            when website features, services, or
+            information practices change.
+          </p>
+
+          <p>
+            Any updated version will be published on
+            this page with a revised update date.
+          </p>
+
+        </section>
+
+
+      </div>
+
+
+      <!-- CONTACT CARD -->
+
+      <section class="privacy-contact">
+
+        <h2>Questions About Privacy?</h2>
+
+        <p>
+          For questions or concerns regarding this
+          website's privacy information, contact
+          RC STUDIOS through our support email.
+        </p>
+
+        <a
+          class="privacy-email"
+          href="mailto:rcstudiosupport@gmail.com"
+        >
+          rcstudiosupport@gmail.com
+        </a>
+
+      </section>
+
+
+      <!-- FOOTER -->
+
+      <footer class="privacy-footer">
+
+        <p>
+          &copy; <span id="privacyYear">2026</span>
+          RC STUDIOS. All rights reserved.
+        </p>
+
+        <a
+          class="privacy-back"
+          href="./index.html#home"
+        >
+          &#8592; Return to REDLINE1
+        </a>
+
+      </footer>
+
+    </div>
+
   </main>
+
+
+  <!-- YEAR -->
+
+  <script>
+    const year = document.getElementById("privacyYear");
+
+    if (year) {
+      year.textContent = new Date().getFullYear();
+    }
+  </script>
 
 </body>
 </html>
