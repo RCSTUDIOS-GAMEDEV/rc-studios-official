@@ -679,99 +679,40 @@ footer a {
 
 
 
-/* =====================================================
-   ANNOUNCEMENTS
-===================================================== */
+/* ===== ANNOUNCEMENT CONTENT ===== */
 
-.announcements-list {
-  display: grid;
-  gap: 1rem;
-  max-width: 48rem;
-  margin-top: 2rem;
+.announcement details {
+  margin-top: .8rem;
+  border-top: 1px solid var(--line);
 }
 
-.announcement {
-  position: relative;
-  overflow: hidden;
-  padding: clamp(1.25rem, 4vw, 2rem);
-  background: linear-gradient(135deg, #1b1e24, var(--panel) 60%);
-  border: 1px solid var(--line);
-  border-left: 4px solid var(--line);
-  border-radius: 8px;
-  transition: transform .2s, box-shadow .2s;
-}
-
-/* Pinakabago (unang article) ang may pulang accent */
-.announcement:first-child {
-  border-left-color: var(--red);
-}
-
-/* Racing stripes sa itaas, katugma ng .tach sa hero */
-.announcement::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  right: 1rem;
-  width: 5rem;
-  height: 6px;
-  transform: skewX(-25deg);
-  background: repeating-linear-gradient(
-    90deg,
-    var(--red) 0 8px,
-    transparent 8px 12px
-  );
-}
-
-.announcement:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 30px #0008;
-}
-
-.announcement-meta {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: .6rem 1rem;
-  padding-bottom: .9rem;
-  margin-bottom: 1rem;
-  border-bottom: 1px solid var(--line);
-}
-
-.announcement-category {
-  padding: .25rem .7rem;
-  background: var(--red);
-  color: #fff;
-  font-size: .72rem;
+.announcement summary {
+  cursor: pointer;
+  padding: .8rem 0 .2rem;
   font-weight: 700;
-  letter-spacing: .15em;
 }
 
-.announcement time {
+.announcement summary::marker,
+.announcement li::marker {
+  color: var(--red);
+}
+
+.announcement ul {
+  margin: .5rem 0;
+  padding-left: 1.2rem;
   color: var(--muted);
-  font-size: .8rem;
+}
+
+.announcement li {
+  margin-bottom: .3rem;
+}
+
+.announcement li strong {
+  color: var(--text);
+}
+
+.announcement p.announcement-closing {
+  margin-top: 1rem;
+  color: var(--text);
   font-weight: 600;
-  letter-spacing: .1em;
-}
-
-.announcement h3 {
-  font-size: clamp(1.4rem, 4vw, 1.9rem);
-  font-style: italic;
-  margin-bottom: .6rem;
-}
-
-.announcement p {
-  color: var(--muted);
-}
-
-/* Para hindi magsiksikan ang 7 nav links sa maliit na desktop/tablet */
-@media (min-width: 900px) and (max-width: 1100px) {
-  #links {
-    gap: .9rem;
-    font-size: .85rem;
-  }
-
-  #links a {
-    white-space: nowrap;
-  }
 }
