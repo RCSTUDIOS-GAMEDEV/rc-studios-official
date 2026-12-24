@@ -12,7 +12,7 @@ const APK_DOWNLOAD_URL =
 
 const SITE = {
   heroImage: "REDLINE1_Hero.png",
-  iconImage: "Redline1_appicon.png",
+  iconImage: "REDLINE1_icon_1024.png",
 
   screenshots: [
     { src: "REDLINE1_Screenshot_01.jpg", alt: "REDLINE1 Gameplay 1" },
