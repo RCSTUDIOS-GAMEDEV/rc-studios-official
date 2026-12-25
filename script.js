@@ -1,4 +1,3 @@
-
 /* =====================================================
    RC STUDIOS | REDLINE1 OFFICIAL WEBSITE
    COMPLETE WEBSITE SCRIPT
@@ -526,16 +525,52 @@ function createReleaseNotes(release) {
 
 const latest = RELEASES[0] || null;
 
-if (latest) {
-  latestContainer?.replaceChildren(
+/*
+  UPCOMING UPDATE
+  This is displayed in the What's New section only.
+  It does NOT change the currently downloadable APK.
+*/
+const UPCOMING_UPDATE = {
+  version: "1.1",
+  date: "Scheduled for January 5, 2027",
+  description:
+    "REDLINE1 v1.1 focuses on smoother gameplay, mobile performance, and circuit racing. The city environment has been removed to reduce unnecessary scene workload and keep development focused on the racing experience.",
+  changes: [
+    "Removed the city environment to help improve gameplay smoothness on mobile devices.",
+    "Shifted development focus toward circuit-based racing and track gameplay.",
+    "Continued Android performance testing and optimization.",
+    "Car Shop improvements, including preview layout and purchase interaction fixes.",
+    "Garage customization improvements for vehicle appearance and selection."
+  ]
+};
+
+/*
+  WHAT'S NEW
+  Show the scheduled v1.1 update without pretending it is
+  already released or changing the v1.0.0 download details.
+*/
+if (latestContainer) {
+  latestContainer.replaceChildren(
     createElement(
       "h3",
-      `Version ${latest.version}`
+      `REDLINE1 v${UPCOMING_UPDATE.version}: PERFORMANCE & GAMEPLAY UPDATE`
     ),
 
-    createReleaseNotes(latest)
-  );
+    createReleaseNotes(UPCOMING_UPDATE),
 
+    createElement(
+      "p",
+      `Currently available download: Version ${latest?.version || "TBA"}`,
+      "date"
+    )
+  );
+}
+
+/*
+  DOWNLOAD DETAILS
+  These values always come from the latest published release.
+*/
+if (latest) {
   ["version", "date", "size"].forEach(key => {
     const field = $(
       `[data-field="${key}"]`
